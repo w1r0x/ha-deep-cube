@@ -4,8 +4,7 @@ from __future__ import annotations
 
 import voluptuous as vol
 
-from homeassistant.config_entries import ConfigEntryState
-from homeassistant.const import ATTR_DEVICE_ID
+from homeassistant.const import ATTR_DEVICE_ID, CONF_ADDRESS
 from homeassistant.core import HomeAssistant, ServiceCall, callback
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv, device_registry as dr
@@ -33,16 +32,20 @@ _STOP_SCHEMA = vol.Schema({vol.Required(ATTR_DEVICE_ID): cv.string})
 
 
 def _coordinator(call: ServiceCall) -> DeepCubeCoordinator:
-    """Find the coordinator of the cube a service call targets."""
+    """Find the coordinator of the cube a service call targets.
+
+    The device is matched to its config entry by the cube address stored in
+    the device identifiers, not through the device's list of config entries:
+    that list is deprecated in Home Assistant 2026.11 and its replacement is
+    missing from the oldest supported version.
+    """
     device = dr.async_get(call.hass).async_get(call.data[ATTR_DEVICE_ID])
     if device is not None:
-        for entry_id in device.config_entries:
-            entry = call.hass.config_entries.async_get_entry(entry_id)
-            if (
-                entry is not None
-                and entry.domain == DOMAIN
-                and entry.state is ConfigEntryState.LOADED
-            ):
+        addresses = {
+            address for domain, address in device.identifiers if domain == DOMAIN
+        }
+        for entry in call.hass.config_entries.async_loaded_entries(DOMAIN):
+            if entry.data[CONF_ADDRESS] in addresses:
                 return entry.runtime_data
     raise ServiceValidationError(
         translation_domain=DOMAIN, translation_key="device_not_found"
