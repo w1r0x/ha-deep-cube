@@ -57,10 +57,13 @@ validation error.
 - Deprecated attribute confirmed in the Home Assistant 2026.11.3 source:
   `DeviceEntry.config_entries` is a deprecated property returning
   `{self.config_entry_id}`; `DeviceEntry` of 2025.2.0 has no `config_entry_id`.
-- Not yet verified on the real Home Assistant installation: the warning only
-  appears when a service is called, so the check requires installing the new
-  version, restarting Home Assistant and calling `deep_cube.stop_program`
-  (or waiting for the evening automation).
+- Real installation, Home Assistant 2026.11.3, 2026-12-02: version 1.0.1
+  installed into `/config/custom_components/deep_cube/` (previous copy kept in
+  `/config/.backup/deep_cube-20261202-1.0.0`), `ha core check` OK, core
+  restarted, the integration loaded and polled the cube. `deep_cube.stop_program`
+  called through the REST API on the idle cube with the device id of the cube:
+  HTTP 200 after 2.6 s, the battery sensor was re-reported at the moment of
+  the call, no `homeassistant.helpers.frame` warning for `deep_cube` in the log.
 
 ## Limitations
 
