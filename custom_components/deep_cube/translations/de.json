@@ -1,0 +1,151 @@
+{
+    "config": {
+        "flow_title": "{name}",
+        "step": {
+            "user": {
+                "description": "Wähle den Cube aus, den du hinzufügen möchtest.",
+                "data": {
+                    "address": "Gerät"
+                }
+            },
+            "bluetooth_confirm": {
+                "description": "Möchtest du {name} hinzufügen?"
+            }
+        },
+        "abort": {
+            "already_configured": "Dieser Cube wurde bereits hinzugefügt.",
+            "no_devices_found": "Keine Cubes in Reichweite gefunden. Schließe die App „deep up“ auf dem Smartphone. Ein Cube mit aktiver Verbindung ist nicht sichtbar.",
+            "not_supported": "Dieses Gerät wird nicht unterstützt."
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "scan_interval": "Abfrageintervall"
+                },
+                "data_description": {
+                    "scan_interval": "Legt fest, wie oft Home Assistant eine Verbindung zum Cube herstellt, um seinen Zustand abzurufen. Während der wenigen Sekunden, die eine Abfrage dauert, kann sich die App „deep up“ nicht verbinden."
+                }
+            }
+        }
+    },
+    "entity": {
+        "select": {
+            "program": {
+                "name": "Programm",
+                "state": {
+                    "just_sleep": "Einfach schlafen",
+                    "bear_sleep": "Bärenschlaf",
+                    "dream_whale": "Traumwal",
+                    "dreamcatcher": "Traumfänger"
+                }
+            },
+            "intensity": {
+                "name": "Intensität",
+                "state": {
+                    "low": "Niedrig",
+                    "normal": "Normal",
+                    "max": "Maximal"
+                }
+            }
+        },
+        "sensor": {
+            "current_program": {
+                "name": "Aktuelles Programm",
+                "state": {
+                    "none": "Keins",
+                    "just_sleep": "Einfach schlafen",
+                    "bear_sleep": "Bärenschlaf",
+                    "dream_whale": "Traumwal",
+                    "dreamcatcher": "Traumfänger",
+                    "other": "Sonstiges"
+                }
+            },
+            "program_end": {
+                "name": "Programmende"
+            }
+        },
+        "switch": {
+            "led": {
+                "name": "LED-Anzeige"
+            },
+            "led_auto_off": {
+                "name": "Anzeige nach 20 s ausschalten"
+            },
+            "vibration": {
+                "name": "Vibration"
+            }
+        },
+        "time": {
+            "wake_time": {
+                "name": "Weckzeit"
+            }
+        }
+    },
+    "selector": {
+        "program": {
+            "options": {
+                "just_sleep": "Einfach schlafen",
+                "bear_sleep": "Bärenschlaf",
+                "dream_whale": "Traumwal",
+                "dreamcatcher": "Traumfänger"
+            }
+        },
+        "intensity": {
+            "options": {
+                "low": "Niedrig",
+                "normal": "Normal",
+                "max": "Maximal"
+            }
+        }
+    },
+    "services": {
+        "start_program": {
+            "name": "Programm starten",
+            "description": "Startet ein Schlafprogramm, das bis zur Weckzeit läuft. Für fehlende Parameter werden die Werte der Cube-Entitäten übernommen.",
+            "fields": {
+                "device_id": {
+                    "name": "Cube",
+                    "description": "Cube, auf dem das Programm gestartet werden soll."
+                },
+                "program": {
+                    "name": "Programm",
+                    "description": "Zu startendes Programm."
+                },
+                "intensity": {
+                    "name": "Intensität",
+                    "description": "Intensität des Programms."
+                },
+                "wake_time": {
+                    "name": "Weckzeit",
+                    "description": "Das Programm läuft, bis diese Uhrzeit das nächste Mal erreicht ist."
+                }
+            }
+        },
+        "stop_program": {
+            "name": "Programm stoppen",
+            "description": "Stoppt das laufende Programm.",
+            "fields": {
+                "device_id": {
+                    "name": "Cube",
+                    "description": "Cube, auf dem das Programm gestoppt werden soll."
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "cannot_connect": {
+            "message": "Der Cube ist nicht erreichbar. Prüfe, ob er in Bluetooth-Reichweite und die App „deep up“ geschlossen ist. Details: {error}"
+        },
+        "command_failed": {
+            "message": "Der Cube hat den Befehl nicht ausgeführt: {error}"
+        },
+        "start_not_confirmed": {
+            "message": "Der Cube hat den Befehl angenommen, das Programm aber nicht gestartet. Möglicherweise bleibt bis zur Weckzeit zu wenig Zeit."
+        },
+        "device_not_found": {
+            "message": "Das ausgewählte Gerät ist kein eingerichteter deep cube."
+        }
+    }
+}
